@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monk: Two-Player Trivia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="start-screen" class="card hero">
+      <p class="eyebrow">TWO-PLAYER TRIVIA</p>
+      <h1>MONK<br><span>It's a gift. And a curse.</span></h1>
+      <p class="intro">30 questions about the original <em>Monk</em> TV series. Both players answer before the correct answer is revealed.</p>
+      <div class="players">
+        <label>Player 1<input id="p1-name" maxlength="18" value="Player 1"></label>
+        <label>Player 2<input id="p2-name" maxlength="18" value="Player 2"></label>
+      </div>
+      <button id="start-btn" class="primary">Start the Case</button>
+    </section>
+
+    <section id="game-screen" class="hidden">
+      <header class="topbar">
+        <div>
+          <span id="question-count">Case 1 / 30</span>
+          <div class="progress"><div id="progress-bar"></div></div>
+        </div>
+        <div class="scores">
+          <span><b id="p1-label">Player 1</b> <strong id="p1-score">0</strong></span>
+          <span><b id="p2-label">Player 2</b> <strong id="p2-score">0</strong></span>
+        </div>
+      </header>
+
+      <article class="card question-card">
+        <p id="difficulty" class="eyebrow"></p>
+        <h2 id="question"></h2>
+
+        <div id="options" class="options"></div>
+
+        <div class="answer-panels">
+          <div class="player-panel">
+            <h3 id="p1-panel-title">Player 1</h3>
+            <p id="p1-choice" class="choice">Choose an answer above.</p>
+            <button class="lock-btn" id="p1-lock" disabled>Lock Player 1</button>
+          </div>
+          <div class="player-panel">
+            <h3 id="p2-panel-title">Player 2</h3>
+            <p id="p2-choice" class="choice">Choose an answer above.</p>
+            <button class="lock-btn" id="p2-lock" disabled>Lock Player 2</button>
+          </div>
+        </div>
+
+        <div id="reveal-box" class="reveal hidden">
+          <p class="eyebrow">HERE'S WHAT HAPPENED...</p>
+          <h3 id="correct-answer"></h3>
+          <p id="explanation"></p>
+          <div id="round-result" class="round-result"></div>
+          <button id="next-btn" class="primary">Next Case</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="end-screen" class="card hidden end-card">
+      <p class="eyebrow">CASE CLOSED</p>
+      <h2 id="winner"></h2>
+      <div class="final-scores">
+        <div><span id="final-p1-name"></span><strong id="final-p1-score"></strong></div>
+        <div><span id="final-p2-name"></span><strong id="final-p2-score"></strong></div>
+      </div>
+      <p id="final-message"></p>
+      <button id="restart-btn" class="primary">Play Again</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
